@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coches accesibles • Pablon Turbon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Orbitron:wght@400;700;900&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-card: #141414;
+            --accent-red: #ff0033;
+            --accent-orange: #ff6600;
+            --accent-gold: #ffd700;
+            --accent-cyan: #00d4ff;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --gradient-fire: linear-gradient(135deg, #ff0033 0%, #ff6600 50%, #ffd700 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+        #consejos { scroll-margin-top: 24px; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .bg-animation {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0; opacity: 0.06;
+            background:
+                radial-gradient(circle at 20% 50%, var(--accent-cyan) 0%, transparent 55%),
+                radial-gradient(circle at 80% 80%, var(--accent-orange) 0%, transparent 55%),
+                radial-gradient(circle at 40% 20%, var(--accent-gold) 0%, transparent 55%);
+            animation: bgShift 20s ease infinite;
+        }
+
+        @keyframes bgShift {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(-5%, 5%) scale(1.05); }
+            66% { transform: translate(5%, -5%) scale(0.95); }
+        }
+
+        .container { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        header { padding: 70px 20px 40px; text-align: center; }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.4rem, 9vw, 5.2rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-orange) 55%, var(--accent-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 14px;
+        }
+
+        .subtitle {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 24px;
+        }
+
+        .top-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.28);
+        }
+
+        .section { margin: 55px 0; }
+
+        .section-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 22px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 14px;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.2rem;
+            color: var(--accent-cyan);
+        }
+
+        .section-note { color: var(--text-secondary); font-size: 0.95rem; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 255, 255, 0.18);
+            box-shadow: 0 18px 38px rgba(0, 0, 0, 0.6);
+        }
+
+        .image {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 9;
+            background: #222;
+            overflow: hidden;
+        }
+
+        .image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .content { padding: 18px 18px 20px; }
+
+        .name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.15rem;
+            margin-bottom: 6px;
+        }
+
+        .name a { color: inherit; text-decoration: none; }
+
+        .meta { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 14px; }
+
+        .bullets { display: grid; gap: 8px; }
+        .bullet { display: flex; justify-content: space-between; gap: 14px; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 10px; }
+        .k { color: var(--text-secondary); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; }
+        .v { font-weight: 700; }
+
+        .tips {
+            margin-top: 18px;
+            padding: 16px 18px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .tips h3 { font-family: 'Orbitron', sans-serif; font-size: 1.05rem; margin-bottom: 10px; color: var(--accent-gold); }
+        .tips ul { padding-left: 18px; color: rgba(255, 255, 255, 0.92); }
+        .tips li { margin: 6px 0; }
+
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--text-secondary);
+            border-top: 1px solid #222;
+            margin-top: 60px;
+        }
+
+        @media (prefers-reduced-motion: reduce) { .bg-animation { animation: none; } }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+
+    <header>
+        <h1>COCHES ACCESIBLES</h1>
+        <p class="subtitle">Opciones baratas • Compra inteligente • Consejos reales</p>
+	        <div class="top-actions">
+	            <a class="button" href="coches-deportivos.html" onclick="if (document.referrer) { history.back(); return false; }">← Volver</a>
+	            <a class="button" href="#consejos">Consejos</a>
+	        </div>
+	    </header>
+
+    <div class="container">
+        <section class="section" aria-label="Modelos económicos recomendables">
+            <div class="section-header">
+                <h2 class="section-title">Modelos económicos</h2>
+                <span class="section-note">Precios orientativos (varían por país, año y estado).</span>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <div class="image">
+                        <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&q=80&w=1400" alt="Compacto económico" loading="lazy" decoding="async" onerror="this.parentElement.remove()">
+                    </div>
+                    <div class="content">
+                        <div class="name"><a href="https://www.dacia.es/" target="_blank" rel="noopener noreferrer">Dacia Sandero (ejemplo)</a></div>
+                        <div class="meta">Nuevo: suele ser de los más baratos • Ideal para ciudad</div>
+                        <div class="bullets">
+                            <div class="bullet"><span class="k">Rango</span><span class="v">€12k–€18k</span></div>
+                            <div class="bullet"><span class="k">Lo bueno</span><span class="v">Precio/uso</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="image">
+                        <img src="https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&q=80&w=1400" alt="Coche urbano accesible" loading="lazy" decoding="async" onerror="this.parentElement.remove()">
+                    </div>
+                    <div class="content">
+                        <div class="name"><a href="https://www.toyota.es/" target="_blank" rel="noopener noreferrer">Toyota Yaris (ejemplo)</a></div>
+                        <div class="meta">Fiabilidad y consumo • Buena reventa</div>
+                        <div class="bullets">
+                            <div class="bullet"><span class="k">Rango</span><span class="v">€8k–€22k</span></div>
+                            <div class="bullet"><span class="k">Lo bueno</span><span class="v">Fiable</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="image">
+                        <img src="https://images.unsplash.com/photo-1489008777659-ad1faac75c0f?auto=format&q=80&w=1400" alt="Sedán barato de segunda mano" loading="lazy" decoding="async" onerror="this.parentElement.remove()">
+                    </div>
+                    <div class="content">
+                        <div class="name"><a href="https://www.kia.com/" target="_blank" rel="noopener noreferrer">Kia / Hyundai (ejemplos)</a></div>
+                        <div class="meta">Opciones equilibradas • Garantías según mercado</div>
+                        <div class="bullets">
+                            <div class="bullet"><span class="k">Rango</span><span class="v">€6k–€25k</span></div>
+                            <div class="bullet"><span class="k">Lo bueno</span><span class="v">Equilibrio</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tips" id="consejos">
+                <h3>Consejos realistas para ahorrar</h3>
+                <ul>
+                    <li>Prioriza estado y mantenimiento antes que “marca”.</li>
+                    <li>Revisa historial (ITV, facturas, kilometraje coherente).</li>
+                    <li>Calcula el coste total: seguro, impuestos, neumáticos y consumos.</li>
+                    <li>Si es segunda mano, una revisión pre-compra suele salir barata comparado con una avería.</li>
+                    <li>Haz una prueba en frío y en carretera: ruidos, vibraciones, frenada recta y temperatura estable.</li>
+                    <li>Guarda un “colchón” (10–15%) para puesta a punto: aceite, filtros, neumáticos y frenos.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section" aria-label="Accesible y divertido">
+            <div class="section-header">
+                <h2 class="section-title">Accesible y divertido</h2>
+                <span class="section-note">Deportivo “barato” suele ser: ligero, no necesariamente potente.</span>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <div class="image">
+                        <img src="https://images.unsplash.com/photo-1517142089942-ba376ce32a0b?auto=format&q=80&w=1400" alt="Coupé ligero" loading="lazy" decoding="async" onerror="this.parentElement.remove()">
+                    </div>
+                    <div class="content">
+                        <div class="name"><a href="https://www.mazda.eu/" target="_blank" rel="noopener noreferrer">Roadster ligero (ejemplo)</a></div>
+                        <div class="meta">Sensación y curvas • Coste razonable si está cuidado</div>
+                        <div class="bullets">
+                            <div class="bullet"><span class="k">Rango</span><span class="v">€7k–€25k</span></div>
+                            <div class="bullet"><span class="k">Clave</span><span class="v">Ligereza</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="image">
+                        <img src="https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&q=80&w=1400" alt="Hot hatch" loading="lazy" decoding="async" onerror="this.parentElement.remove()">
+                    </div>
+                    <div class="content">
+                        <div class="name"><a href="https://www.volkswagen.com/" target="_blank" rel="noopener noreferrer">Hot hatch (ejemplo)</a></div>
+                        <div class="meta">Práctico + divertido • Ojo al mantenimiento</div>
+                        <div class="bullets">
+                            <div class="bullet"><span class="k">Rango</span><span class="v">€5k–€20k</span></div>
+                            <div class="bullet"><span class="k">Clave</span><span class="v">Equilibrio</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>Hecho para amantes de la velocidad. Imágenes: Unsplash.</p>
+    </footer>
+</body>
+</html>
